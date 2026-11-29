@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Dotclear\Plugin\FrontendSession;
 
 use Dotclear\App;
+use Dotclear\Database\MetaRecord;
 use Dotclear\Database\Statement\SelectStatement;
 
 /**
@@ -135,10 +136,12 @@ class ProfilChange
             ->select();
 
         $users = [];
-        while ($rs?->fetch()) {
-            $user_id = $rs->strField('user_id');
-            if ($user_id !== '' && App::users()->userExists($user_id)) {
-                $users[] = $user_id;
+        if ($rs instanceof MetaRecord) {
+            while ($rs->fetch()) {
+                $user_id = $rs->strField('user_id');
+                if ($user_id !== '' && App::users()->userExists($user_id)) {
+                    $users[] = $user_id;
+                }
             }
         }
 
