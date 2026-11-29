@@ -1,3 +1,8 @@
+FrontendSession 0.46 - 2026.11.29
+===========================================================
+* [new] Edit display name, first name and last name from public page "My account", with optional super admin validation (#8)
+* [docs] Profile form and profile changes validation in user guide
+
 FrontendSession 0.45.2 - 2026.11.15
 ===========================================================
 * [lang] Do not override core translations
