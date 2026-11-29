@@ -11,7 +11,7 @@ The rules below take precedence for this module.
 
 Allow session on frontend.
 
-No admin page. Public side: widgets.
+Admin: blog settings, and a manage page (super admin only, menu System) to validate or refuse profile changes made on frontend. Public side: page "My account", widgets.
 
 Required Dotclear and PHP versions: see `_define.php`.
 
@@ -27,7 +27,9 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/FrontendUrl.php`: public URL handler.
 * `src/Install.php`: install and update, default settings.
 * `src/Mail.php`: module mail helper.
+* `src/Manage.php`: manage page, pending profile changes (validate, refuse).
 * `src/My.php`: module helpers (`My::id()`, settings, permissions).
+* `src/ProfilChange.php`: profile change requests (display name, first name, last name), stored in user preference `FrontendSession.profil_change`.
 * `src/PluginTelegramBehaviors.php`: behaviors for the plugin Telegram.
 * `src/Prepend.php`: loaded on every request: autoload, URL handlers, permission types.
 * `src/RecordExtendPost.php`: daRepo module record extension.
@@ -36,12 +38,14 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `js/`: `backend-blogpref.js`, `backend-dashboard.js`, `frontend-session.js`.
 * `default-templates/`: public templates.
 * Widgets: `FrontendSession`.
-* Behaviors given: `FrontendSessionSignin` (sign in page, to add other ways to sign in), and others called with `callBehavior('FrontendSession…`.
-* Behaviors used: `initWidgets`, `adminDashboardHeaders`, `adminBlogPreferencesFormV2`, `adminBeforeBlogSettingsUpdate`, `adminBlogPreferencesHeaders`, `adminPopupPosts`, `adminPostEditorTags`, `adminSimpleMenuAddType`, `adminSimpleMenuBeforeEditV2`, `adminUsersActions`, `adminBeforeUserUpdate`, `adminBeforeUserEnable`, `coreBlogGetPosts`, `publicBeforeCommentCreate`, `publicHeadContent`, `publicEntryAfterContent`, `publicCommentAfterContent`, `publicCommentFormBeforeContent`.
+* Behaviors given: `FrontendSessionSignin` (sign in page, to add other ways to sign in), `FrontendSessionAfterProfilChange` (user ID, after a profile change request), and others called with `callBehavior('FrontendSession…`.
+* Behaviors used: `initWidgets`, `adminDashboardHeaders` (pending registrations and profile changes counters, REST `FrontendSessionPendingCount`), `adminBlogPreferencesFormV2`, `adminBeforeBlogSettingsUpdate`, `adminBlogPreferencesHeaders`, `adminPopupPosts`, `adminPostEditorTags`, `adminSimpleMenuAddType`, `adminSimpleMenuBeforeEditV2`, `adminUsersActions`, `adminBeforeUserUpdate`, `adminBeforeUserEnable`, `coreBlogGetPosts`, `publicBeforeCommentCreate`, `publicHeadContent`, `publicEntryAfterContent`, `publicCommentAfterContent`, `publicCommentFormBeforeContent`.
 
 ## Pitfalls
 
 * Other modules rely on its public sessions (AboutTheAuthor2, Discussion, FrontendWebauthn, Oauth2Connect, ReadingTracking, RestrictedReading): a change of its API or behaviors must keep them working.
+
+* Profile changes: blog setting `validate_profil` (true when missing). Users are shared by all blogs, so only a super admin validates (`My::checkCustomContext()`). One pending request per user; admins edit their profile from backend only.
 
 ## Testing
 
