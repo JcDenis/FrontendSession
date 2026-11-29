@@ -82,19 +82,15 @@ class FrontendBehaviors
             }
 
             /**
-             * @var     ArrayObject<int, Submit>    $buttons
+             * @var     ArrayObject<int, mixed>    $buttons
              */
             $buttons = new ArrayObject();
 
             # --BEHAVIOR-- FrontendSessionPostForm -- MetaRecord, ArrayObject<int, Submit>
             App::behavior()->callBehavior('FrontendSessionPostForm', App::frontend()->context()->posts, $buttons);
 
-            $buttons = iterator_to_array($buttons);
-            foreach ($buttons as $k => $button) {
-                if (!is_a($button, Submit::class)) {    // @phpstan-ignore function.alreadyNarrowedType (: not trully sure that $button is a Submit or not)
-                    unset($buttons[$k]);
-                }
-            }
+            // other modules may add anything, keep only buttons
+            $buttons = array_values(array_filter(iterator_to_array($buttons), fn (mixed $button): bool => $button instanceof Submit));
 
             if ($buttons === []) {
                 $buttons = [new None()];
@@ -144,19 +140,15 @@ class FrontendBehaviors
             }
 
             /**
-             * @var     ArrayObject<int, Submit>    $buttons
+             * @var     ArrayObject<int, mixed>    $buttons
              */
             $buttons = new ArrayObject();
 
             # --BEHAVIOR-- FrontendSessionCommentForm -- MetaRecord, MetaRecord, ArrayObject<int, Submit>
             App::behavior()->callBehavior('FrontendSessionCommentForm', App::frontend()->context()->posts, App::frontend()->context()->comments, $buttons);
 
-            $buttons = iterator_to_array($buttons);
-            foreach ($buttons as $k => $button) {
-                if (!is_a($button, Submit::class)) {    // @phpstan-ignore function.alreadyNarrowedType (: not trully sure that $button is a Submit or not)
-                    unset($buttons[$k]);
-                }
-            }
+            // other modules may add anything, keep only buttons
+            $buttons = array_values(array_filter(iterator_to_array($buttons), fn (mixed $button): bool => $button instanceof Submit));
 
             if ($buttons === []) {
                 $buttons = [new None()];

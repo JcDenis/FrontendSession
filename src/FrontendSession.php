@@ -204,8 +204,8 @@ class FrontendSession
             return false;
         }
 
-        if (App::auth()->checkUser($user_id, $user_pwd, $user_key, false) === true
-         && App::auth()->check(My::id(), App::blog()->id())               === true
+        if (App::auth()->checkUser($user_id, $user_pwd, $user_key, false)
+         && App::auth()->check(My::id(), App::blog()->id())
         ) {
             // check if user is pending activation
             $user_status = is_numeric($user_status = App::auth()->getInfo('user_status')) ? (int) $user_status : 0;
