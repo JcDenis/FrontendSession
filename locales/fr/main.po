@@ -243,6 +243,102 @@ msgstr "Vous n'avez pas changé votre mot de passe."
 msgid "Password successfully updated."
 msgstr "Mot de passe mis à jour avec succès."
 
+msgid "Profile"
+msgstr "Profil"
+
+msgid "You are an admin, you must change your profile from backend."
+msgstr "Vous êtes administrateur, vous devez modifier votre profil depuis l'administration."
+
+msgid "First name and last name are required."
+msgstr "Le prénom et le nom sont obligatoires."
+
+msgid "Profile successfully updated."
+msgstr "Profil mis à jour avec succès."
+
+msgid "Your previous profile change is still waiting for validation."
+msgstr "Votre précédent changement de profil attend toujours d'être validé."
+
+msgid "You did not change your profile."
+msgstr "Vous n'avez pas modifié votre profil."
+
+msgid "Your profile change has been sent. An administrator will validate it soon."
+msgstr "Votre changement de profil a été envoyé. Un administrateur le validera bientôt."
+
+msgid "Your profile change is waiting for validation by an administrator:"
+msgstr "Votre changement de profil attend d'être validé par un administrateur :"
+
+msgid "Your profile change will be validated by an administrator before being applied."
+msgstr "Votre changement de profil sera validé par un administrateur avant d'être appliqué."
+
+msgid "User profile change request"
+msgstr "Demande de changement de profil"
+
+msgid "A user asks to change his profile on blog \"%s\" (%s)."
+msgstr "Un utilisateur demande à changer son profil sur le blog « %s » (%s)."
+
+msgid "Administrators need to review this change and validate or refuse it."
+msgstr "Les administrateurs doivent vérifier ce changement et le valider ou le refuser."
+
+msgid "Your profile change"
+msgstr "Votre changement de profil"
+
+msgid "Your profile change has been validated by an administrator."
+msgstr "Votre changement de profil a été validé par un administrateur."
+
+msgid "Your profile change has been refused by an administrator."
+msgstr "Votre changement de profil a été refusé par un administrateur."
+
+msgid "New profile change request"
+msgstr "Nouvelle demande de changement de profil"
+
+msgid "Send message on new user profile change request from frontend"
+msgstr "Envoyer un message lors d'une nouvelle demande de changement de profil depuis le blog"
+
+msgid "Validate users profile changes made on frontend"
+msgstr "Valider les changements de profil faits sur le blog"
+
+msgid "A super administrator validates or refuses each change of display name, first name or last name before it is applied."
+msgstr "Un super administrateur valide ou refuse chaque changement de pseudonyme, de prénom ou de nom avant qu'il soit appliqué."
+
+msgid "Profile changes"
+msgstr "Changements de profil"
+
+msgid "No pending profile change."
+msgstr "Aucun changement de profil en attente."
+
+msgid "No user selected."
+msgstr "Aucun utilisateur sélectionné."
+
+msgid "Current profile"
+msgstr "Profil actuel"
+
+msgid "Requested profile"
+msgstr "Profil demandé"
+
+msgid "Validate profile change"
+msgstr "Valider le changement de profil"
+
+msgid "Refuse profile change"
+msgstr "Refuser le changement de profil"
+
+msgid "Selected profile changes action:"
+msgstr "Action sur les changements de profil sélectionnés :"
+
+msgid "One pending profile change"
+msgid_plural "%d pending profile changes"
+msgstr[0] "Un changement de profil en attente"
+msgstr[1] "%d changements de profil en attente"
+
+msgid "One profile change has been validated."
+msgid_plural "%d profile changes have been validated."
+msgstr[0] "Un changement de profil a été validé."
+msgstr[1] "%d changements de profil ont été validés."
+
+msgid "One profile change has been refused."
+msgid_plural "%d profile changes have been refused."
+msgstr[0] "Un changement de profil a été refusé."
+msgstr[1] "%d changements de profil ont été refusés."
+
 msgid "Password verification failed."
 msgstr "Échec de la vérification du mot de passe."
 
@@ -360,14 +456,8 @@ msgstr "Se connecter"
 #~ msgid "Password:"
 #~ msgstr "Mot de passe :"
 
-#~ msgid "Profile"
-#~ msgstr "Profil"
-
 #~ msgid "Your site URL:"
 #~ msgstr "URL de votre site :"
-
-#~ msgid "Profile successfully updated."
-#~ msgstr "Profil mis à jour avec succés."
 
 msgid "You're now connected to the blog."
 msgstr "Vous êtes maintenant connecté au blog."

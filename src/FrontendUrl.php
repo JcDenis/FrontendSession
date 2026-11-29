@@ -318,6 +318,62 @@ class FrontendUrl
 
                 break;
 
+            case My::ACTION_UPDPROFIL:
+                self::checkForm();
+
+                $profil = [
+                    'user_displayname' => trim($_Str(My::id() . $action . '_displayname')),
+                    'user_firstname'   => trim($_Str(My::id() . $action . '_firstname')),
+                    'user_name'        => trim($_Str(My::id() . $action . '_name')),
+                ];
+
+                if ($user_id === '' || App::auth()->check(App::auth()::PERMISSION_ADMIN, App::blog()->id())) {
+                    // admins MUST use backend to change their profile
+                    App::frontend()->context()->frontend_session->addError(__('You are an admin, you must change your profile from backend.'));
+                } elseif (!is_null(ProfilChange::get($user_id))) {
+                    // only one pending request at a time
+                    App::frontend()->context()->frontend_session->addError(__('Your previous profile change is still waiting for validation.'));
+                } elseif ($profil['user_displayname'] !== '' && !(bool) preg_match('/^[A-Za-z0-9._-]{3,}$/', $profil['user_displayname'])) {
+                    App::frontend()->context()->frontend_session->addError(__('This display name is not valid.'));
+                } elseif ($profil['user_firstname'] === '' || $profil['user_name'] === '') {
+                    App::frontend()->context()->frontend_session->addError(__('First name and last name are required.'));
+                } elseif ($profil['user_displayname'] === App::auth()->getInfo('user_displayname')
+                    && $profil['user_firstname']      === App::auth()->getInfo('user_firstname')
+                    && $profil['user_name']           === App::auth()->getInfo('user_name')
+                ) {
+                    App::frontend()->context()->frontend_session->addError(__('You did not change your profile.'));
+                } else {
+                    try {
+                        if (My::settings()->getBool('validate_profil') ?? true) {
+                            // store request for administrator validation
+                            ProfilChange::set($user_id, $profil);
+
+                            # --BEHAVIOR-- FrontendSessionAfterProfilChange -- string
+                            App::behavior()->callBehavior('FrontendSessionAfterProfilChange', $user_id);
+
+                            try {
+                                Mail::sendProfilChangeMail($user_id, $profil);
+                            } catch (Throwable) {
+                                // request is stored, mail is only a notification
+                            }
+
+                            App::frontend()->context()->frontend_session->success = __('Your profile change has been sent. An administrator will validate it soon.');
+                        } else {
+                            // change user profile
+                            App::auth()->sudo(ProfilChange::update(...), $user_id, $profil);
+
+                            // reload user
+                            App::auth()->checkUser($user_id);
+
+                            App::frontend()->context()->frontend_session->success = __('Profile successfully updated.');
+                        }
+                    } catch (Throwable $e) {
+                        App::frontend()->context()->frontend_session->addError($e->getMessage());
+                    }
+                }
+
+                break;
+
             default:
                 if ($action !== '') {
                     self::checkForm();

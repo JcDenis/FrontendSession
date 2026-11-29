@@ -13,11 +13,13 @@ use Dotclear\Helper\Html\Form\Email;
 use Dotclear\Helper\Html\Form\Hidden;
 use Dotclear\Helper\Html\Form\Input;
 use Dotclear\Helper\Html\Form\Label;
+use Dotclear\Helper\Html\Form\Li;
 use Dotclear\Helper\Html\Form\Link;
 use Dotclear\Helper\Html\Form\None;
 use Dotclear\Helper\Html\Form\Note;
 use Dotclear\Helper\Html\Form\Password;
 use Dotclear\Helper\Html\Form\Text;
+use Dotclear\Helper\Html\Form\Ul;
 use Dotclear\Helper\Html\Html;
 
 /**
@@ -373,6 +375,64 @@ class FrontendTemplate
                 (new Text('p', sprintf(__('You are connected as: %s'), $user_cn))),
                 $profil->getControlset($action, __('Logout')),
             ]);
+        }
+
+        // Profile change form
+        if ($connected && !App::auth()->check(App::auth()::PERMISSION_ADMIN, App::blog()->id())) {
+            // admins MUST use backend methods to change profile
+            $action  = My::ACTION_UPDPROFIL;
+            $pending = ProfilChange::get(App::auth()->userID());
+            if (!is_null($pending)) {
+                // a request is waiting for validation, no new request
+                $profil->addAction($action, __('Profile'), [
+                    (new Text('p', __('Your profile change is waiting for validation by an administrator:'))),
+                    (new Ul())
+                        ->items([
+                            (new Li())->text(Html::escapeHTML(__('Display name:') . ' ' . $pending['user_displayname'])),
+                            (new Li())->text(Html::escapeHTML(__('First Name:') . ' ' . $pending['user_firstname'])),
+                            (new Li())->text(Html::escapeHTML(__('Last Name:') . ' ' . $pending['user_name'])),
+                        ]),
+                ]);
+            } else {
+                $user_value = fn (string $field): string => is_string($value = App::auth()->getInfo($field)) ? $value : '';
+                $profil->addAction($action, __('Profile'), [
+                    $profil->getInputfield([
+                        (new Input(My::id() . $action . '_displayname'))
+                            ->size(30)
+                            ->maxlength(255)
+                            ->value(Html::escapeHTML($user_value('user_displayname')))
+                            ->autocomplete('nickname')
+                            ->label(new Label(__('Display name:'), Label::OL_TF)),
+                        (new Note())
+                            ->class('note')
+                            ->text(__('This is the name that will be displayed on blog.')),
+                    ]),
+                    $profil->getInputfield([
+                        (new Input(My::id() . $action . '_firstname'))
+                            ->size(30)
+                            ->maxlength(255)
+                            ->value(Html::escapeHTML($user_value('user_firstname')))
+                            ->required(true)
+                            ->autocomplete('given-name')
+                            ->label(new Label(__('First Name:'), Label::OL_TF)),
+                    ], true),
+                    $profil->getInputfield([
+                        (new Input(My::id() . $action . '_name'))
+                            ->size(30)
+                            ->maxlength(255)
+                            ->value(Html::escapeHTML($user_value('user_name')))
+                            ->required(true)
+                            ->autocomplete('family-name')
+                            ->label(new Label(__('Last Name:'), Label::OL_TF)),
+                    ], true),
+                    (My::settings()->getBool('validate_profil') ?? true) ?
+                        (new Note())
+                            ->class('note')
+                            ->text(__('Your profile change will be validated by an administrator before being applied.')) :
+                        (new None()),
+                    $profil->getControlset($action, __('Save')),
+                ]);
+            }
         }
 
         // Password change form

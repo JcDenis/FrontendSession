@@ -32,6 +32,14 @@ class PluginTelegramBehaviors
                 description: __('Send message on new user frontend registration'),
                 permissions: App::auth()->makePermissions([App::auth()::PERMISSION_ADMIN])
             ),
+            // On frontend user profile change request
+            new TelegramAction(
+                id: My::id() . 'AfterProfilChange',
+                type: 'message',
+                name: __('New profile change request'),
+                description: __('Send message on new user profile change request from frontend'),
+                permissions: App::auth()->makePermissions([App::auth()::PERMISSION_ADMIN])
+            ),
         ]);
     }
 
@@ -60,6 +68,32 @@ class PluginTelegramBehaviors
         $telegram = new Telegram();
         $telegram
             ->setAction(My::id() . 'AfterSignup')
+            ->setContent($message)
+            ->setFormat('markdown')
+            ->send();
+    }
+
+    /**
+     * Telegram notification on profile change request.
+     */
+    public static function FrontendSessionAfterProfilChange(string $user_id): void
+    {
+        if (!App::plugins()->moduleExists('TelegramNotifier')) {
+            return;
+        }
+
+        $message = sprintf('*%s*', __('User profile change request')) . "\n" .
+            "-- \n" .
+            sprintf(__('*Blog:* [%s](%s)'), App::blog()->name(), App::blog()->url()) . "\n" .
+            sprintf(__('*User:* %s'), $user_id) . "\n" .
+            "-- \n" .
+            __('Follow this link below to validate it:') . "\n" .
+            // manual admin URL as we are in Frontend
+            App::config()->adminUrl() . '?' . http_build_query(['process' => 'Plugin', 'p' => My::id(), 'switchblog' => App::blog()->id()]);
+
+        $telegram = new Telegram();
+        $telegram
+            ->setAction(My::id() . 'AfterProfilChange')
             ->setContent($message)
             ->setFormat('markdown')
             ->send();

@@ -87,6 +87,45 @@ L10n::$locales['Unable to retrieve user informations.'] = 'Impossible de retrouv
 L10n::$locales['Passwords don\'t match'] = 'Les mots de passe ne correspondent pas';
 L10n::$locales['You didn\'t change your password.'] = 'Vous n\'avez pas changé votre mot de passe.';
 L10n::$locales['Password successfully updated.'] = 'Mot de passe mis à jour avec succès.';
+L10n::$locales['Profile'] = 'Profil';
+L10n::$locales['You are an admin, you must change your profile from backend.'] = 'Vous êtes administrateur, vous devez modifier votre profil depuis l\'administration.';
+L10n::$locales['First name and last name are required.'] = 'Le prénom et le nom sont obligatoires.';
+L10n::$locales['Profile successfully updated.'] = 'Profil mis à jour avec succès.';
+L10n::$locales['Your previous profile change is still waiting for validation.'] = 'Votre précédent changement de profil attend toujours d\'être validé.';
+L10n::$locales['You did not change your profile.'] = 'Vous n\'avez pas modifié votre profil.';
+L10n::$locales['Your profile change has been sent. An administrator will validate it soon.'] = 'Votre changement de profil a été envoyé. Un administrateur le validera bientôt.';
+L10n::$locales['Your profile change is waiting for validation by an administrator:'] = 'Votre changement de profil attend d\'être validé par un administrateur :';
+L10n::$locales['Your profile change will be validated by an administrator before being applied.'] = 'Votre changement de profil sera validé par un administrateur avant d\'être appliqué.';
+L10n::$locales['User profile change request'] = 'Demande de changement de profil';
+L10n::$locales['A user asks to change his profile on blog "%s" (%s).'] = 'Un utilisateur demande à changer son profil sur le blog « %s » (%s).';
+L10n::$locales['Administrators need to review this change and validate or refuse it.'] = 'Les administrateurs doivent vérifier ce changement et le valider ou le refuser.';
+L10n::$locales['Your profile change'] = 'Votre changement de profil';
+L10n::$locales['Your profile change has been validated by an administrator.'] = 'Votre changement de profil a été validé par un administrateur.';
+L10n::$locales['Your profile change has been refused by an administrator.'] = 'Votre changement de profil a été refusé par un administrateur.';
+L10n::$locales['New profile change request'] = 'Nouvelle demande de changement de profil';
+L10n::$locales['Send message on new user profile change request from frontend'] = 'Envoyer un message lors d\'une nouvelle demande de changement de profil depuis le blog';
+L10n::$locales['Validate users profile changes made on frontend'] = 'Valider les changements de profil faits sur le blog';
+L10n::$locales['A super administrator validates or refuses each change of display name, first name or last name before it is applied.'] = 'Un super administrateur valide ou refuse chaque changement de pseudonyme, de prénom ou de nom avant qu\'il soit appliqué.';
+L10n::$locales['Profile changes'] = 'Changements de profil';
+L10n::$locales['No pending profile change.'] = 'Aucun changement de profil en attente.';
+L10n::$locales['No user selected.'] = 'Aucun utilisateur sélectionné.';
+L10n::$locales['Current profile'] = 'Profil actuel';
+L10n::$locales['Requested profile'] = 'Profil demandé';
+L10n::$locales['Validate profile change'] = 'Valider le changement de profil';
+L10n::$locales['Refuse profile change'] = 'Refuser le changement de profil';
+L10n::$locales['Selected profile changes action:'] = 'Action sur les changements de profil sélectionnés :';
+L10n::$locales['One pending profile change'] = [
+	'Un changement de profil en attente',
+	'%d changements de profil en attente',
+];
+L10n::$locales['One profile change has been validated.'] = [
+	'Un changement de profil a été validé.',
+	'%d changements de profil ont été validés.',
+];
+L10n::$locales['One profile change has been refused.'] = [
+	'Un changement de profil a été refusé.',
+	'%d changements de profil ont été refusés.',
+];
 L10n::$locales['Password verification failed.'] = 'Échec de la vérification du mot de passe.';
 L10n::$locales['Passwords mismatch.'] = 'Les mots de passe ne correspondent pas.';
 L10n::$locales['Confirmation of activation'] = 'Confirmation d\'activation';

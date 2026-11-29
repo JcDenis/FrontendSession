@@ -49,13 +49,17 @@ class Backend
             return false;
         }
 
+        // pending profile changes page (super admin only)
+        My::addBackendMenuItem(App::backend()->menus()::MENU_SYSTEM);
+
         App::behavior()->addBehaviors([
             // widget
             'initWidgets' => Widgets::initWidgets(...),
             // add script for pending count on dashboard icon
             'adminDashboardHeaders' => fn (): string => Page::jsJson('FrontendSession', [
-                'interval' => 30,
-                'status'   => My::USER_PENDING,
+                'interval'   => 30,
+                'status'     => My::USER_PENDING,
+                'profil_url' => My::manageUrl([], '&'),
             ]) .
                 My::jsLoad('backend-dashboard'),
             // blog settings form
@@ -99,6 +103,15 @@ class Backend
                                     ->value(1)
                                     ->label(new Label(__('Enable user registration form on frontend'), Label::IL_FT)),
                             ]),
+                        (new Para())
+                            ->items([
+                                (new Checkbox(My::id() . 'validate_profil', $blog_settings->get(My::id())->getBool('validate_profil') ?? true))
+                                    ->value(1)
+                                    ->label(new Label(__('Validate users profile changes made on frontend'), Label::IL_FT)),
+                            ]),
+                        (new Note())
+                            ->class('form-note')
+                            ->text(__('A super administrator validates or refuses each change of display name, first name or last name before it is applied.')),
                         (new Para())
                             ->items([
                                 (new Checkbox(My::id() . 'enable_recovery', (bool) $blog_settings->get(My::id())->get('enable_recovery')))
@@ -192,6 +205,7 @@ class Backend
 
                 $blog_settings->get(My::id())->put('active', $_Bool(My::id() . 'active'), App::blogWorkspace()::NS_BOOL);
                 $blog_settings->get(My::id())->put('enable_registration', $_Bool(My::id() . 'enable_registration'), App::blogWorkspace()::NS_BOOL);
+                $blog_settings->get(My::id())->put('validate_profil', $_Bool(My::id() . 'validate_profil'), App::blogWorkspace()::NS_BOOL);
                 $blog_settings->get(My::id())->put('enable_recovery', $_Bool(My::id() . 'enable_recovery'), App::blogWorkspace()::NS_BOOL);
                 $blog_settings->get(My::id())->put('limit_comment', $_Bool(My::id() . 'limit_comment'), App::blogWorkspace()::NS_BOOL);
                 $blog_settings->get(My::id())->put('disable_css', $_Bool(My::id() . 'disable_css'), App::blogWorkspace()::NS_BOOL);
@@ -282,10 +296,15 @@ class Backend
         App::rest()->addFunction('FrontendSessionPendingCount', function (): array {
             $count = App::users()->getUsers(['user_status' => My::USER_PENDING], true)->cardinal();
 
+            // pending profile changes, for super admin only
+            $profil = My::checkContext(My::MANAGE) ? count(ProfilChange::users()) : 0;
+
             return [
-                'ret' => true,
-                'msg' => $count !== 0 ? sprintf(__('One pending registration', '%s pending registrations', $count), $count) : '',
-                'nb'  => $count,
+                'ret'        => true,
+                'msg'        => $count !== 0 ? sprintf(__('One pending registration', '%s pending registrations', $count), $count) : '',
+                'nb'         => $count,
+                'profil_msg' => $profil !== 0 ? sprintf(__('One pending profile change', '%d pending profile changes', $profil), $profil) : '',
+                'profil_nb'  => $profil,
             ];
         });
 

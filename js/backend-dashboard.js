@@ -12,25 +12,32 @@ dotclear.ready(() => {
           const response = JSON.parse(data);
           if (response?.success) {
             if (response?.payload.ret) {
-              const { msg } = response.payload;
-              if (msg !== undefined && msg !== dotclear.FrontendSession.counter) {
+              const { msg, profil_msg } = response.payload;
+              const counter = `${msg}|${profil_msg}`;
+              if (msg !== undefined && counter !== dotclear.FrontendSession.counter) {
+                // First pass or counters changed
+                // Pending registrations
                 const href = icon.attr('href');
                 const param = `${href.includes('?') ? '&' : '?'}status=${dotclear.FrontendSession.status}`;
                 const url = `${href}${param}`;
-                // First pass or counter changed
-                const link = $(`#dashboard-main #icons p a[href^="${url}"]`);
-                if (link.length) {
+                const nb_label = $('#dashboard-main #icons span.FrontendSession-icon-title-pending');
+                if (nb_label.length) {
                   // Update count if exists
-                  const nb_label = icon.children('span.FrontendSession-icon-title-pending');
-                  if (nb_label.length) {
-                    nb_label.text(msg);
-                  }
+                  nb_label.text(msg);
                 } else if (msg !== '' && icon.length) {
                   // Add full element (link + counter)
-                  const xml = ` <a href="${url}"><span class="FrontendSession-icon-title-pending">${msg}</span></a>`;
-                  icon.after(xml);
+                  icon.after(` <a href="${url}"><span class="FrontendSession-icon-title-pending">${msg}</span></a>`);
                 }
-                const { nb } = response.payload;
+                // Pending profile changes
+                const profil_label = $('#dashboard-main #icons span.FrontendSession-icon-title-profil');
+                if (profil_label.length) {
+                  profil_label.text(profil_msg || '');
+                } else if (profil_msg && icon.length) {
+                  icon
+                    .parent()
+                    .append(` <a href="${dotclear.FrontendSession.profil_url}"><span class="FrontendSession-icon-title-profil">${profil_msg}</span></a>`);
+                }
+                const nb = (response.payload.nb || 0) + (response.payload.profil_nb || 0);
                 // Badge on icon
                 dotclear.badge(icon, {
                   id: 'FrontendSession_pending',
@@ -47,8 +54,8 @@ dotclear.ready(() => {
                   remove: nb <= 0,
                   type: 'info',
                 });
-                // Store current counter
-                dotclear.FrontendSession.counter = msg;
+                // Store current counters
+                dotclear.FrontendSession.counter = counter;
               }
             }
           } else {

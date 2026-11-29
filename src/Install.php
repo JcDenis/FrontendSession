@@ -33,6 +33,7 @@ class Install
         try {
             My::settings()->put('active', false, App::blogWorkspace()::NS_BOOL, 'Enable public sessions', false, true);
             My::settings()->put('enable_registration', false, App::blogWorkspace()::NS_BOOL, 'Enable user registration form on frontend', false, true);
+            My::settings()->put('validate_profil', true, App::blogWorkspace()::NS_BOOL, 'Validate users profile changes from frontend', false, true);
             My::settings()->put('enable_recovery', false, App::blogWorkspace()::NS_BOOL, 'Enable user password recovery form on frontend', false, true);
             My::settings()->put('limit_comment', false, App::blogWorkspace()::NS_BOOL, 'Limit new comments to registered users', false, true);
             My::settings()->put('condition_page', '', App::blogWorkspace()::NS_STRING, 'Use link to terms and conditions page on signup form', false, true);

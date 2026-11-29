@@ -40,6 +40,22 @@ class My extends MyPlugin
 
     public const ACTION_UPDPASS = 'updpass';
 
+    public const ACTION_UPDPROFIL = 'updprofil';
+
+    /**
+     * Manage page (pending profile changes) and its menu are for super admin only,
+     * as users are shared by all blogs.
+     */
+    protected static function checkCustomContext(int $context): ?bool
+    {
+        return match ($context) {
+            self::MANAGE, self::MENU => App::task()->checkContext('BACKEND')
+                && App::blog()->isDefined()
+                && App::auth()->isSuperAdmin(),
+            default => null,
+        };
+    }
+
     /**
      * Get the URL of a status icon.
      *

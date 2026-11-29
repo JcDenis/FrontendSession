@@ -42,14 +42,15 @@ class Frontend
         ]);
 
         App::behavior()->addBehaviors([
-            'initWidgets'                    => Widgets::initWidgets(...),
-            'coreBlogGetPosts'               => FrontendBehaviors::coreBlogGetPosts(...),
-            'publicBeforeCommentCreate'      => FrontendBehaviors::publicBeforeCommentCreate(...),
-            'publicHeadContent'              => FrontendBehaviors::publicHeadContent(...),
-            'publicEntryAfterContent'        => FrontendBehaviors::publicEntryAfterContent(...),
-            'publicCommentAfterContent'      => FrontendBehaviors::publicCommentAfterContent(...),
-            'publicCommentFormBeforeContent' => FrontendBehaviors::publicCommentFormBeforeContent(...),
-            'FrontendSessionAfterSignup'     => PluginTelegramBehaviors::FrontendSessionAfterSignup(...),
+            'initWidgets'                      => Widgets::initWidgets(...),
+            'coreBlogGetPosts'                 => FrontendBehaviors::coreBlogGetPosts(...),
+            'publicBeforeCommentCreate'        => FrontendBehaviors::publicBeforeCommentCreate(...),
+            'publicHeadContent'                => FrontendBehaviors::publicHeadContent(...),
+            'publicEntryAfterContent'          => FrontendBehaviors::publicEntryAfterContent(...),
+            'publicCommentAfterContent'        => FrontendBehaviors::publicCommentAfterContent(...),
+            'publicCommentFormBeforeContent'   => FrontendBehaviors::publicCommentFormBeforeContent(...),
+            'FrontendSessionAfterSignup'       => PluginTelegramBehaviors::FrontendSessionAfterSignup(...),
+            'FrontendSessionAfterProfilChange' => PluginTelegramBehaviors::FrontendSessionAfterProfilChange(...),
         ]);
 
         App::frontend()->context()->frontend_session = new FrontendSession();

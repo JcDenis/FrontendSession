@@ -36,6 +36,11 @@ class Uninstall
                 My::id()
             )
             ->addUserAction(
+                'preferences',
+                'delete_all',
+                My::id()
+            )
+            ->addUserAction(
                 'plugins',
                 'delete',
                 My::id()
@@ -48,6 +53,11 @@ class Uninstall
 
             ->addDirectAction(
                 'settings',
+                'delete_all',
+                My::id()
+            )
+            ->addDirectAction(
+                'preferences',
                 'delete_all',
                 My::id()
             )
