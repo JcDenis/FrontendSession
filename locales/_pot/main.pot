@@ -326,6 +326,9 @@ msgid "The e-mail was sent successfully to %s."
 msgstr ""
 
 #: ../git-plugins/FrontendSession/src/FrontendUrl.php:223
+msgid "Your password change request has expired, please sign in again."
+msgstr ""
+
 msgid "You must set a new password."
 msgstr ""
 

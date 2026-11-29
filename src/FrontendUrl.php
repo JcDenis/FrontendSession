@@ -239,48 +239,59 @@ class FrontendUrl
 
             case My::ACTION_CHANGE:
                 self::checkForm();
-                $change_data      = $_Str(My::id() . $action . '_data');
                 $change_password  = $_Str(My::id() . $action . '_password');
                 $change_vpassword = $_Str(My::id() . $action . '_vpassword');
 
                 if (My::settings()->getBool('enable_recovery', false)) {
-                    // set data for post from
-                    if (count($args) === 5 && $change_data === '') {
+                    // Pending password change is kept in session (see FrontendSession::check())
+                    $change = App::frontend()->context()->frontend_session->getChange();
+                    if ($change === null) {
+                        App::frontend()->context()->frontend_session->addError(__('Your password change request has expired, please sign in again.'));
+
+                        break;
+                    }
+
+                    App::frontend()->context()->frontend_session->state = My::STATE_CHANGE;
+
+                    if ($_POST === []) {
+                        // Comming from sign in
                         App::frontend()->context()->frontend_session->addError(__('You must set a new password.'));
-                        App::frontend()->context()->frontend_session->state = My::STATE_CHANGE;
-                        App::frontend()->context()->frontend_session->data  = App::frontend()->context()->frontend_session->encode([$args[2], $args[3], $args[4]]);
-                    } elseif ($change_data !== '') {
-                        App::frontend()->context()->frontend_session->state = My::STATE_CHANGE;
-                        App::frontend()->context()->frontend_session->data  = $change_data;
 
-                        // decode data
-                        $data = App::frontend()->context()->frontend_session->decode($change_data);
-                        $rs   = App::users()->getUser((string) $data['user_id']);
+                        break;
+                    }
 
-                        if ($rs->isEmpty()) {
-                            App::frontend()->context()->frontend_session->addError(__('Unable to retrieve user informations.'));
-                        } elseif ($rs->admin() !== '') {
-                            App::frontend()->context()->frontend_session->addError(__('You are an admin, you must change password from backend.'));
-                        } elseif ($change_password === '' || $change_password !== $change_vpassword) {
-                            App::frontend()->context()->frontend_session->addError(__("Passwords don't match"));
-                        } elseif (App::auth()->checkUser((string) $data['user_id'], $change_password)) {
-                            App::frontend()->context()->frontend_session->addError(__("You didn't change your password."));
-                        } else {
-                            // change user password
-                            try {
-                                $cur                  = App::auth()->openUserCursor();
-                                $cur->setIntField('user_change_pwd', 0);
-                                $cur->setStrField('user_pwd', $change_password);
-                                App::users()->updUser((string) $data['user_id'], $cur);
+                    $rs = App::users()->getUser($change['user']);
 
-                                // sign in user
-                                App::frontend()->context()->frontend_session->check((string) $data['user_id'], $change_password, null, null, (bool) $data['remember']);
-                                App::frontend()->context()->frontend_session->state   = My::STATE_CONNECTED;
-                                App::frontend()->context()->frontend_session->data    = '';
-                                App::frontend()->context()->frontend_session->success = __('Password successfully updated.');
-                            } catch (Throwable $e) {
-                                App::frontend()->context()->frontend_session->addError($e->getMessage());
-                            }
+                    if ($rs->isEmpty()) {
+                        App::frontend()->context()->frontend_session->delChange();
+                        App::frontend()->context()->frontend_session->state = My::STATE_DISCONNECTED;
+                        App::frontend()->context()->frontend_session->addError(__('Unable to retrieve user informations.'));
+                    } elseif ($rs->admin() !== '') {
+                        App::frontend()->context()->frontend_session->delChange();
+                        App::frontend()->context()->frontend_session->state = My::STATE_DISCONNECTED;
+                        App::frontend()->context()->frontend_session->addError(__('You are an admin, you must change password from backend.'));
+                    } elseif ($change_password === '' || $change_password !== $change_vpassword) {
+                        App::frontend()->context()->frontend_session->addError(__("Passwords don't match"));
+                    } elseif (strlen(trim($change_password)) < 6) {
+                        App::frontend()->context()->frontend_session->addError(__('Password must be at least 6 characters long.'));
+                    } elseif (App::auth()->checkUser($change['user'], $change_password)) {
+                        App::frontend()->context()->frontend_session->addError(__("You didn't change your password."));
+                    } else {
+                        // change user password
+                        try {
+                            $cur = App::auth()->openUserCursor();
+                            $cur->setIntField('user_change_pwd', 0);
+                            $cur->setStrField('user_pwd', $change_password);
+                            App::users()->updUser($change['user'], $cur);
+
+                            App::frontend()->context()->frontend_session->delChange();
+
+                            // sign in user
+                            App::frontend()->context()->frontend_session->check($change['user'], $change_password, null, null, $change['remember']);
+                            App::frontend()->context()->frontend_session->state   = My::STATE_CONNECTED;
+                            App::frontend()->context()->frontend_session->success = __('Password successfully updated.');
+                        } catch (Throwable $e) {
+                            App::frontend()->context()->frontend_session->addError($e->getMessage());
                         }
                     }
                 }

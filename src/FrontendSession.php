@@ -17,6 +17,13 @@ use Dotclear\Helper\Network\Http;
 class FrontendSession
 {
     /**
+     * Pending password change lifetime, in seconds.
+     *
+     * @var     int     CHANGE_TTL
+     */
+    public const CHANGE_TTL = 600;
+
+    /**
      * Errors stack.
      *
      * @var     array<int, string>  $errors
@@ -151,7 +158,61 @@ class FrontendSession
     }
 
     /**
+     * Set a pending password change.
+     *
+     * User has proven its identity but must change its password before signing in.
+     * The pending change is bound to the session and expires.
+     *
+     * @param   string  $user_id    The user ID
+     * @param   bool    $remember   Remember user on sign in
+     */
+    public function setChange(string $user_id, bool $remember): void
+    {
+        App::session()->set(My::id() . '_change', [
+            'user'     => $user_id,
+            'remember' => $remember,
+            'time'     => time(),
+        ]);
+    }
+
+    /**
+     * Get the pending password change.
+     *
+     * @return  null|array{user: string, remember: bool}   The pending change, null if none or expired
+     */
+    public function getChange(): ?array
+    {
+        $data = App::session()->get(My::id() . '_change');
+        if (!is_array($data)
+            || !isset($data['user'], $data['time'])
+            || !is_string($data['user'])
+            || $data['user'] === ''
+            || !is_int($data['time'])
+            || $data['time'] + self::CHANGE_TTL < time()
+        ) {
+            $this->delChange();
+
+            return null;
+        }
+
+        return [
+            'user'     => $data['user'],
+            'remember' => !empty($data['remember']),
+        ];
+    }
+
+    /**
+     * Remove the pending password change.
+     */
+    public function delChange(): void
+    {
+        App::session()->unset(My::id() . '_change');
+    }
+
+    /**
      * Decode password change data.
+     *
+     * @deprecated  since 0.47, password change data is kept in session, see getChange()
      *
      * @return  array<string, string|bool>
      */
@@ -179,6 +240,8 @@ class FrontendSession
 
     /**
      * Encode password change data.
+     *
+     * @deprecated  since 0.47, password change data is kept in session, see setChange()
      *
      * @param   array<int, string|bool>     $data
      */
@@ -219,8 +282,15 @@ class FrontendSession
                 // check if user must change password
             } elseif (App::auth()->mustChangePassword()) {
                 $this->reset();
-                $this->redirect(App::blog()->url() . App::url()->getURLFor(My::id()), My::ACTION_CHANGE, $this->encode([$user_id, $remember], true));
+                // Keep pending password change in session, nothing secret goes in URL
+                $this->setChange($user_id, $remember);
+                $this->redirect(App::blog()->url() . App::url()->getURLFor(My::id()), My::ACTION_CHANGE);
             } else {
+                // Change session ID on sign in, to prevent session fixation
+                if (session_status() === PHP_SESSION_ACTIVE) {
+                    session_regenerate_id(true);
+                }
+
                 App::session()->set(My::id() . '_user_id', $user_id);
                 App::session()->set(My::id() . '_browser_uid', $this->uid());
                 App::session()->set(My::id() . '_blog_id', App::blog()->id());

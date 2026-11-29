@@ -82,6 +82,7 @@ L10n::$locales['Your new password is in your mailbox.'] = 'Votre nouveau mot de 
 L10n::$locales['Unknown username or email.'] = 'identifiant ou adresse email inconnu.';
 L10n::$locales['You are an admin, you must change password from backend.'] = 'Vous êtes administrateur, vous devez changer votre mot de passe depuis l\'interface d\'administration.';
 L10n::$locales['The e-mail was sent successfully to %s.'] = 'Le message a été envoyé à %s.';
+L10n::$locales['Your password change request has expired, please sign in again.'] = 'Votre demande de changement de mot de passe a expiré, veuillez vous reconnecter.';
 L10n::$locales['You must set a new password.'] = 'Vous devez changer votre mot de passe.';
 L10n::$locales['Unable to retrieve user informations.'] = 'Impossible de retrouver les informations de l\'utilisateur.';
 L10n::$locales['Passwords don\'t match'] = 'Les mots de passe ne correspondent pas';

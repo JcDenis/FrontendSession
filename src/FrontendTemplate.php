@@ -10,7 +10,6 @@ use Dotclear\Core\Frontend\Tpl;
 use Dotclear\Helper\Html\Form\Checkbox;
 use Dotclear\Helper\Html\Form\Div;
 use Dotclear\Helper\Html\Form\Email;
-use Dotclear\Helper\Html\Form\Hidden;
 use Dotclear\Helper\Html\Form\Input;
 use Dotclear\Helper\Html\Form\Label;
 use Dotclear\Helper\Html\Form\Li;
@@ -180,9 +179,7 @@ class FrontendTemplate
                         ->autocomplete('new-password')
                         ->label(new Label(__('Repeat new password:'), Label::OL_TF)),
                 ], true),
-                $profil->getControlset($action, __('Change'), [
-                    (new Hidden([My::id() . $action . '_data'], App::frontend()->context()->frontend_session->data ?? '')),
-                ]),
+                $profil->getControlset($action, __('Change')),
             ]);
         }
 

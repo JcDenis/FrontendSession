@@ -228,6 +228,9 @@ msgstr "Vous êtes administrateur, vous devez changer votre mot de passe depuis 
 msgid "The e-mail was sent successfully to %s."
 msgstr "Le message a été envoyé à %s."
 
+msgid "Your password change request has expired, please sign in again."
+msgstr "Votre demande de changement de mot de passe a expiré, veuillez vous reconnecter."
+
 msgid "You must set a new password."
 msgstr "Vous devez changer votre mot de passe."
 
