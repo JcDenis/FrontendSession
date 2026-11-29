@@ -4,7 +4,6 @@ FrontendSession 0.47 - 2026.11.29
 * [refactor] Apply Rector suggestions
 * [security] Keep pending password change in session instead of URL
 * [fix] Forced password change failed for non admin users
-* [fix] Do not change session ID on each request of a signed in user
 
 FrontendSession 0.46 - 2026.11.29
 ===========================================================
