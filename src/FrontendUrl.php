@@ -282,7 +282,7 @@ class FrontendUrl
                             $cur = App::auth()->openUserCursor();
                             $cur->setIntField('user_change_pwd', 0);
                             $cur->setStrField('user_pwd', $change_password);
-                            App::users()->updUser($change['user'], $cur);
+                            App::auth()->sudo(App::users()->updUser(...), $change['user'], $cur);
 
                             App::frontend()->context()->frontend_session->delChange();
 
