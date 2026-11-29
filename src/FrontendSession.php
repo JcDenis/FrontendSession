@@ -286,8 +286,8 @@ class FrontendSession
                 $this->setChange($user_id, $remember);
                 $this->redirect(App::blog()->url() . App::url()->getURLFor(My::id()), My::ACTION_CHANGE);
             } else {
-                // Change session ID on sign in, to prevent session fixation
-                if (session_status() === PHP_SESSION_ACTIVE) {
+                // Change session ID on sign in (not on each request check), to prevent session fixation
+                if (session_status() === PHP_SESSION_ACTIVE && App::session()->get(My::id() . '_user_id') !== $user_id) {
                     session_regenerate_id(true);
                 }
 
