@@ -8,15 +8,16 @@ FrontendSession permet à vos visiteurs de s'inscrire, de se connecter et de gé
 2. [La page « Mon compte »](#la-page--mon-compte-)
 3. [Inscription d'un visiteur](#inscription-dun-visiteur)
 4. [Valider les inscriptions](#valider-les-inscriptions)
-5. [Connexion et changement de mot de passe](#connexion-et-changement-de-mot-de-passe)
-6. [Mot de passe oublié](#mot-de-passe-oublié)
-7. [Le widget](#le-widget)
-8. [Limiter les commentaires](#limiter-les-commentaires)
-9. [Bon à savoir](#bon-à-savoir)
+5. [Connexion, profil et mot de passe](#connexion-profil-et-mot-de-passe)
+6. [Valider les changements de profil](#valider-les-changements-de-profil)
+7. [Mot de passe oublié](#mot-de-passe-oublié)
+8. [Le widget](#le-widget)
+9. [Limiter les commentaires](#limiter-les-commentaires)
+10. [Bon à savoir](#bon-à-savoir)
 
 ## Réglages du blog
 
-Allez dans **Paramètres du blog**, puis ouvrez « Paramètres des plugins pour ce blog ». Le bloc « Frontend sessions » est vide au départ.
+Allez dans **Paramètres du blog**, puis ouvrez « Paramètres des plugins pour ce blog ». Au départ, seule la case de validation des changements de profil est cochée dans le bloc « Frontend sessions ».
 
 ![Réglages vides](img/reglages-blog-vide.png)
 
@@ -24,11 +25,12 @@ Cochez ce dont vous avez besoin :
 
 * **Autoriser les sessions publiques** : active la page de connexion.
 * **Autoriser le formulaire public d'inscription** : les visiteurs peuvent créer un compte.
+* **Valider les changements de profil faits sur le blog** (coché par défaut) : un super administrateur valide chaque changement de pseudonyme, de prénom ou de nom avant qu'il soit appliqué.
 * **Autoriser la récupération publique de mot de passe** : les visiteurs peuvent demander un nouveau mot de passe.
 
 Renseignez ensuite les adresses mail :
 
-* **Email des superviseurs des inscriptions** : les adresses (séparées par des virgules) qui reçoivent un mail à chaque nouvelle inscription.
+* **Email des superviseurs des inscriptions** : les adresses (séparées par des virgules) qui reçoivent un mail à chaque nouvelle inscription et à chaque demande de changement de profil.
 * **Email sans-réponse des inscriptions** : l'expéditeur des mails envoyés aux visiteurs.
 
 Vous pouvez aussi indiquer le lien de la page « Conditions Générales d'Utilisation ». Si vous le remplissez, les visiteurs doivent cocher une case pour s'inscrire. Laissez vide sinon.
@@ -69,15 +71,33 @@ Cochez l'utilisateur, choisissez l'action **Activé·e** puis validez. L'utilisa
 
 Un utilisateur ne peut se connecter que s'il a la permission « FrontendSession » sur le blog. Les comptes créés par l'inscription l'ont automatiquement.
 
-## Connexion et changement de mot de passe
+## Connexion, profil et mot de passe
 
-Une fois connecté, le visiteur voit son pseudonyme et un formulaire de changement de mot de passe.
+Une fois connecté, le visiteur voit son pseudonyme, un formulaire « Profil » et un formulaire de changement de mot de passe.
 
 ![Page connecté](img/page-connecte.png)
 
 Il saisit son mot de passe actuel, puis le nouveau deux fois. Un message confirme le changement.
 
 ![Mot de passe changé](img/mot-de-passe-change.png)
+
+Dans le formulaire « Profil », il modifie son pseudonyme, son prénom et son nom, puis enregistre. Le pseudonyme est facultatif (3 caractères minimum, lettres, chiffres, point, tiret et souligné, sans espace) ; le prénom et le nom sont obligatoires. Son identifiant et son email ne se changent pas ici.
+
+Si la validation des changements de profil est activée, son profil ne change pas tout de suite : la page affiche les valeurs demandées et indique qu'elles attendent la validation d'un administrateur. Il ne peut pas envoyer d'autre demande avant la décision.
+
+![Profil en attente](img/profil-en-attente.png)
+
+Les administrateurs du blog ne voient ni le formulaire « Profil » ni celui du mot de passe : ils modifient leur compte depuis l'administration.
+
+## Valider les changements de profil
+
+Les superviseurs des inscriptions reçoivent un mail à chaque demande, avec un lien vers la page **Système → Frontend sessions**, réservée aux super administrateurs. Un compteur de changements de profil en attente est aussi affiché sur le tableau de bord.
+
+La page liste les demandes : identifiant, profil actuel, profil demandé (les valeurs modifiées sont en gras) et date.
+
+![Changements de profil](img/changements-profil.png)
+
+Cochez les demandes, choisissez **Valider le changement de profil** ou **Refuser le changement de profil**, puis validez. L'utilisateur reçoit un mail qui lui annonce la décision.
 
 ## Mot de passe oublié
 
@@ -97,11 +117,11 @@ Les administrateurs du blog ne peuvent pas utiliser ce formulaire : ils doivent 
 
 ## Le widget
 
-Dans **Gadgets**, ajoutez le gadget « Session publique » à la zone de votre choix. Il propose :
+Dans **Widgets**, ajoutez le widget « Session publique » à la zone de votre choix. Il propose :
 
 * le titre (« Mon compte » par défaut) ;
 * le contenu : formulaire et menu, formulaire seul ou menu seul ;
-* les options habituelles des gadgets (pages concernées, classe CSS…).
+* les options habituelles des widgets (pages concernées, classe CSS…).
 
 ![Réglages du widget](img/widget-reglages.png)
 
