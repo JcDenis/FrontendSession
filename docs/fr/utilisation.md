@@ -109,7 +109,7 @@ En cliquant sur ce lien, un nouveau mot de passe lui est envoyé par mail.
 
 ![Récupération confirmée](img/recuperation-confirmee.png)
 
-À sa première connexion avec ce mot de passe, il doit en choisir un nouveau.
+À sa première connexion avec ce mot de passe, il doit en choisir un nouveau, dans les 10 minutes : passé ce délai, il doit se reconnecter.
 
 ![Changement obligatoire](img/changement-obligatoire.png)
 
