@@ -47,6 +47,8 @@ Required Dotclear and PHP versions: see `_define.php`.
 
 * Cache: a page served to a signed in user is personal. `urlHandlerBeforeGetData` disables Dotclear HTTP cache (304 from blog update date, etag) and `urlHandlerServeDocumentHeaders` sends `Cache-Control: private, no-store`, otherwise a shared cache serves the first name of one user to every visitor. The plugin staticCache ignores both and must skip signed in users itself.
 
+* Session identifier: never use `session_regenerate_id()`. Before Dotclear 2.41 the session handler does not create identifiers and maps any identifier that is not 40 hexadecimal characters to one shared row: all signed in users shared one session (0.47). Use `FrontendSession::renew()`.
+
 * Profile changes: blog setting `validate_profil` (true when missing). Users are shared by all blogs, so only a super admin validates (`My::checkCustomContext()`). One pending request per user; admins edit their profile from backend only.
 
 ## Testing
