@@ -43,6 +43,8 @@ class Frontend
 
         App::behavior()->addBehaviors([
             'initWidgets'                      => Widgets::initWidgets(...),
+            'urlHandlerBeforeGetData'          => FrontendBehaviors::urlHandlerBeforeGetData(...),
+            'urlHandlerServeDocumentHeaders'   => FrontendBehaviors::urlHandlerServeDocumentHeaders(...),
             'coreBlogGetPosts'                 => FrontendBehaviors::coreBlogGetPosts(...),
             'publicBeforeCommentCreate'        => FrontendBehaviors::publicBeforeCommentCreate(...),
             'publicHeadContent'                => FrontendBehaviors::publicHeadContent(...),

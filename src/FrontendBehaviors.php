@@ -6,6 +6,7 @@ namespace Dotclear\Plugin\FrontendSession;
 
 use ArrayObject;
 use Dotclear\App;
+use Dotclear\Core\Frontend\Ctx;
 use Dotclear\Database\Cursor;
 use Dotclear\Database\MetaRecord;
 use Dotclear\Helper\Html\Form\Div;
@@ -28,6 +29,34 @@ use Exception;
  */
 class FrontendBehaviors
 {
+    /**
+     * Disable HTTP cache of pages served to a signed in user.
+     *
+     * Dotclear answers 304 Not Modified from the blog update date only, and shared caches
+     * (reverse proxy, server cache) could serve the page of a signed in user to other visitors.
+     */
+    public static function urlHandlerBeforeGetData(Ctx $ctx): void
+    {
+        if (App::auth()->userID() !== '') {
+            $ctx->http_cache = false;
+            $ctx->http_etag  = false;
+        }
+    }
+
+    /**
+     * Forbid any cache to store pages served to a signed in user.
+     *
+     * @param   ArrayObject<int, string>    $headers    The additional headers
+     */
+    public static function urlHandlerServeDocumentHeaders(ArrayObject $headers): void
+    {
+        if (App::auth()->userID() !== '') {
+            $headers->append('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0');
+            $headers->append('Pragma: no-cache');
+            $headers->append('Expires: 0');
+        }
+    }
+
     /**
      * Overload posts record extension.
      */
