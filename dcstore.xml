@@ -2,11 +2,11 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="FrontendSession">
     <name>Frontend Session</name>
-    <version>0.48</version>
-    <date>2026-12-01T22:46:01+00:00</date>
+    <version>0.49</version>
+    <date>2026-12-01T23:13:38+00:00</date>
     <author>Jean-Christian Paul Denis and contributors</author>
     <desc>Allow session on frontend.</desc>
-    <file>https://github.com/JcDenis/FrontendSession/releases/download/v0.48/plugin-FrontendSession.zip</file>
+    <file>https://github.com/JcDenis/FrontendSession/releases/download/v0.49/plugin-FrontendSession.zip</file>
     <da:dcmin>2.40</da:dcmin>
     <da:details>https://github.com/JcDenis/FrontendSession/blob/master/README.md</da:details>
     <da:support>https://github.com/JcDenis/FrontendSession/issues</da:support>

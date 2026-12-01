@@ -1,3 +1,7 @@
+FrontendSession 0.49 - 2026.12.02
+===========================================================
+* [security] Signed in users shared one session with Dotclear 2.40 (session ID renewal)
+
 FrontendSession 0.48 - 2026.12.01
 ===========================================================
 * [fix] Never cache pages served to a signed in user
