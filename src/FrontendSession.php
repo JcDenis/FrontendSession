@@ -40,6 +40,11 @@ class FrontendSession
     ) {
         App::session()->start();
 
+        // Dotclear stores all sessions with an invalid identifier in one shared row: never use one
+        if (!$this->isValidId()) {
+            $this->renew(false);
+        }
+
         $session_user_id = is_string($session_user_id = App::session()->get(My::id() . '_user_id')) ? $session_user_id : '';
 
         if ($session_user_id !== '') {
@@ -91,6 +96,38 @@ class FrontendSession
 
             $this->check($user_id, null, $user_key, $redir, true);
         }
+    }
+
+    /**
+     * Check if current session identifier is a Dotclear one.
+     *
+     * Dotclear session handler only accepts identifiers of 40 hexadecimal characters,
+     * it uses an empty identifier for any other one (shared by all such sessions).
+     */
+    private function isValidId(): bool
+    {
+        return session_status() !== PHP_SESSION_ACTIVE || (bool) preg_match('/^[0-9a-f]{40}$/i', (string) session_id());
+    }
+
+    /**
+     * Change session identifier.
+     *
+     * session_regenerate_id() can not be used: before Dotclear 2.41 the session handler
+     * does not create identifiers, PHP ones are refused and all go in one shared session.
+     *
+     * @param   bool    $keep   Keep session data
+     */
+    private function renew(bool $keep = true): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            return;
+        }
+
+        $data = $keep ? $_SESSION : [];
+        session_destroy();
+        session_id(bin2hex(random_bytes(20)));
+        session_start();
+        $_SESSION = $data;
     }
 
     /**
@@ -288,7 +325,7 @@ class FrontendSession
             } else {
                 // Change session ID on sign in (not on each request check), to prevent session fixation
                 if (session_status() === PHP_SESSION_ACTIVE && App::session()->get(My::id() . '_user_id') !== $user_id) {
-                    session_regenerate_id(true);
+                    $this->renew();
                 }
 
                 App::session()->set(My::id() . '_user_id', $user_id);
