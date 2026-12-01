@@ -1,3 +1,7 @@
+FrontendSession 0.48 - 2026.12.01
+===========================================================
+* [fix] Never cache pages served to a signed in user
+
 FrontendSession 0.47 - 2026.11.29
 ===========================================================
 * Code review (PHPStan)
