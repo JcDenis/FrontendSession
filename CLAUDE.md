@@ -39,11 +39,13 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `default-templates/`: public templates.
 * Widgets: `FrontendSession`.
 * Behaviors given: `FrontendSessionSignin` (sign in page, to add other ways to sign in), `FrontendSessionAfterProfilChange` (user ID, after a profile change request), and others called with `callBehavior('FrontendSession…`.
-* Behaviors used: `initWidgets`, `adminDashboardHeaders` (pending registrations and profile changes counters, REST `FrontendSessionPendingCount`), `adminBlogPreferencesFormV2`, `adminBeforeBlogSettingsUpdate`, `adminBlogPreferencesHeaders`, `adminPopupPosts`, `adminPostEditorTags`, `adminSimpleMenuAddType`, `adminSimpleMenuBeforeEditV2`, `adminUsersActions`, `adminBeforeUserUpdate`, `adminBeforeUserEnable`, `coreBlogGetPosts`, `publicBeforeCommentCreate`, `publicHeadContent`, `publicEntryAfterContent`, `publicCommentAfterContent`, `publicCommentFormBeforeContent`.
+* Behaviors used: `initWidgets`, `adminDashboardHeaders` (pending registrations and profile changes counters, REST `FrontendSessionPendingCount`), `adminBlogPreferencesFormV2`, `adminBeforeBlogSettingsUpdate`, `adminBlogPreferencesHeaders`, `adminPopupPosts`, `adminPostEditorTags`, `adminSimpleMenuAddType`, `adminSimpleMenuBeforeEditV2`, `adminUsersActions`, `adminBeforeUserUpdate`, `adminBeforeUserEnable`, `urlHandlerBeforeGetData`, `urlHandlerServeDocumentHeaders`, `coreBlogGetPosts`, `publicBeforeCommentCreate`, `publicHeadContent`, `publicEntryAfterContent`, `publicCommentAfterContent`, `publicCommentFormBeforeContent`.
 
 ## Pitfalls
 
 * Other modules rely on its public sessions (AboutTheAuthor2, Discussion, FrontendWebauthn, Oauth2Connect, ReadingTracking, RestrictedReading): a change of its API or behaviors must keep them working.
+
+* Cache: a page served to a signed in user is personal. `urlHandlerBeforeGetData` disables Dotclear HTTP cache (304 from blog update date, etag) and `urlHandlerServeDocumentHeaders` sends `Cache-Control: private, no-store`, otherwise a shared cache serves the first name of one user to every visitor. The plugin staticCache ignores both and must skip signed in users itself.
 
 * Profile changes: blog setting `validate_profil` (true when missing). Users are shared by all blogs, so only a super admin validates (`My::checkCustomContext()`). One pending request per user; admins edit their profile from backend only.
 
