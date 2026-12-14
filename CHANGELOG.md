@@ -1,3 +1,7 @@
+FrontendSession 0.50 - 2026.12.14
+===========================================================
+* Fix validation errors : remove trailing / on void element
+
 FrontendSession 0.49 - 2026.12.02
 ===========================================================
 * [security] Signed in users shared one session with Dotclear 2.40 (session ID renewal)
