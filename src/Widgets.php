@@ -110,7 +110,7 @@ class Widgets
                     ->action($url)
                     ->id(My::id() . My::ACTION_SIGNOUT . 'form_widget')
                     ->fields([
-                        (new Text('p', __('You are connected as:') . '<br />' . $user_cn)),
+                        (new Text('p', __('You are connected as:') . '<br>' . $user_cn)),
                         (new Para())
                             ->items([
                                 (new Hidden([My::id() . 'check'], App::nonce()->getNonce())),
