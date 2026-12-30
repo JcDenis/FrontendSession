@@ -298,7 +298,7 @@ class FrontendSession
     /**
      * Check if user has rights.
      */
-    public function check(?string $user_id, ?string $user_pwd = null, ?string $user_key = null, ?string $redir = null, bool $remember = false): bool
+    public function check(?string $user_id, #[\SensitiveParameter] ?string $user_pwd = null, #[\SensitiveParameter] ?string $user_key = null, ?string $redir = null, bool $remember = false): bool
     {
         if ($user_id === null || is_string($user_pwd) && $user_pwd === '' || is_string($user_key) && $user_key === '') {
             return false;
